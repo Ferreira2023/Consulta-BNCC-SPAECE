@@ -1072,6 +1072,68 @@
           background: #f4f9f5;
         }
       }
+
+      /* =============================================================
+         Refinamento: cópia discreta e diretamente ao lado do texto.
+         O último termo e o ícone formam um único conjunto visual;
+         nenhum ícone fica isolado na extremidade oposta do cartão.
+         ============================================================= */
+      .copy-inline-tail {
+        white-space: nowrap;
+      }
+      .copy-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: none;
+        width: 29px;
+        height: 29px;
+        min-width: 29px;
+        min-height: 29px;
+        margin-left: 5px;
+        padding: 5px;
+        vertical-align: middle;
+        border: 1px solid transparent;
+        border-radius: 6px;
+        background: transparent;
+        color: var(--prepara-green);
+        opacity: 0.72;
+        box-shadow: none;
+      }
+      .copy-button svg {
+        width: 16px;
+        height: 16px;
+      }
+      .copy-button:hover,
+      .copy-button:focus-visible {
+        background: #d9eddf;
+        color: #064b31;
+        border-color: #a0cab0;
+        opacity: 1;
+      }
+      .copy-button.is-copied {
+        opacity: 1;
+      }
+      /* Cópia da habilidade completa: ícone perto do código da BNCC. */
+      .bncc-code-copy {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        flex: 0 0 auto;
+        max-width: 100%;
+      }
+      .bncc-code-copy .copy-button {
+        margin-left: 0;
+      }
+      @media (max-width: 860px) {
+        .copy-button {
+          width: 29px;
+          height: 29px;
+          min-width: 29px;
+          min-height: 29px;
+          padding: 5px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -14633,6 +14695,22 @@
         );
       }
 
+      // Mantém o botão de cópia colado ao último termo do próprio texto.
+      // A string usada na área de transferência não é alterada.
+      function inlineCopyMarkup(value, label, kind, copiedText = value) {
+        const str = String(value);
+        const match = str.match(/^([\s\S]*?)(\S+)$/);
+        const prefix = match ? match[1] : "";
+        const lastWord = match ? match[2] : str;
+        return (
+          escape(prefix) +
+          '<span class="copy-inline-tail">' +
+          escape(lastWord) +
+          copyButton(copiedText, label, kind) +
+          "</span>"
+        );
+      }
+
       function legacyCopy(text) {
         const field = document.createElement("textarea");
         const activeElement = document.activeElement;
@@ -15146,23 +15224,20 @@
                 '<article class="group"><div class="group-head"><span class="code">' +
                 escape(d.code) +
                 '</span><div class="descriptor-content"><h2 class="copy-text">' +
-                escape(d.text) +
-                "</h2></div>" +
-                copyButton(
-                  d.code + " — " + d.text,
+                inlineCopyMarkup(
+                  d.text,
                   "Copiar descritor " + d.code + " (código e descrição)",
                   "descriptor",
+                  d.code + " — " + d.text,
                 ) +
-                "</div>" +
+                "</h2></div></div>" +
                 (entries.length
                   ? '<table><thead><tr><th scope="col">Micro-habilidade</th><th scope="col">Dificuldade</th><th scope="col">Padrão de desempenho</th></tr></thead><tbody>' +
                     entries
                       .map(
                         (r, index) =>
                           '<tr><td><div class="copyable-text"><span class="copy-text">' +
-                          escape(r.text) +
-                          "</span>" +
-                          copyButton(
+                          inlineCopyMarkup(
                             r.text,
                             "Copiar micro-habilidade " +
                               (index + 1) +
@@ -15170,7 +15245,7 @@
                               d.code,
                             "micro",
                           ) +
-                          "</div></td><td>" +
+                          "</span></div></td><td>" +
                           escape(r.difficulty) +
                           '</td><td><span class="badge" style="background:' +
                           r.color +
@@ -15248,30 +15323,27 @@
               const fullText = "(" + skill.code + ") " + skill.text;
               return (
                 '<article class="group bncc-skill"><div class="group-head bncc-head">' +
-                '<span class="code">' +
+                '<div class="bncc-code-copy"><span class="code">' +
                 escape(skill.code) +
                 "</span>" +
-                '<div class="bncc-context"><strong>' +
-                subject +
-                "</strong>" +
-                years +
-                "</div>" +
                 copyButton(
                   fullText,
                   "Copiar habilidade " + skill.code + " (código e texto)",
                   "bncc-skill",
                 ) +
-                '</div><div class="bncc-body">' +
+                '</div><div class="bncc-context"><strong>' +
+                subject +
+                "</strong>" +
+                years +
+                '</div></div><div class="bncc-body">' +
                 renderCurriculum(skill) +
                 '<div class="copyable-text"><p class="copy-text">' +
-                escape(skill.text) +
-                "</p>" +
-                copyButton(
+                inlineCopyMarkup(
                   skill.text,
                   "Copiar somente o texto da habilidade " + skill.code,
                   "bncc-text",
                 ) +
-                '</div><a class="bncc-source" href="' +
+                '</p></div><a class="bncc-source" href="' +
                 BNCC_SOURCE_URL +
                 "#page=" +
                 skill.source_page +
@@ -15352,10 +15424,8 @@
           '<span class="curriculum-value" data-context="' +
           context +
           '">' +
-          escape(value) +
-          "</span>" +
-          copyButton(value, copyLabel, kind) +
-          "</dd></div>"
+          inlineCopyMarkup(value, copyLabel, kind) +
+          "</span></dd></div>"
         );
       }
       $("reference").addEventListener("change", updateReference);
