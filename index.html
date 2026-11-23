@@ -747,6 +747,331 @@
           max-height: 52vh;
         }
       }
+
+      /* =============================================================
+         AJUSTE VALIDADO | Filtros estáveis + identidade PREPARA
+         - Aplicado a SPAECE, BNCC e aos filtros curriculares.
+         - Alterações exclusivamente visuais: dados e lógica preservados.
+         - Todos os trilhos da grade têm mínimo ZERO para impedir que
+           o texto da opção selecionada altere a largura das colunas.
+         ============================================================= */
+      :root {
+        --prepara-green: #006f3e;
+        --prepara-green-dark: #064b31;
+        --prepara-green-deep: #083923;
+        --prepara-green-strong: #058452;
+        --prepara-bg: #e8f2eb;
+        --prepara-light: #edf7f0;
+        --prepara-pale: #dcefe2;
+        --prepara-border: #b0d2bd;
+        --prepara-text: #163c29;
+        --prepara-muted: #456755;
+      }
+
+      /* Grade desktop: larguras independentes do comprimento do texto. */
+      .filters {
+        min-width: 0;
+        grid-template-columns:
+          minmax(0, 0.95fr)
+          minmax(0, 0.72fr)
+          minmax(0, 1.40fr)
+          minmax(0, 3.35fr)
+          minmax(0, 1.13fr);
+      }
+      .filters > *,
+      .filters > div,
+      .descriptor-picker,
+      .bncc-skill-picker,
+      .bncc-curriculum-filters > div {
+        min-width: 0;
+        max-width: 100%;
+      }
+      .filters select,
+      .filters input,
+      .filters .bncc-skill-button {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      /* O select oculto continua controlando o estado dos dois seletores. */
+      .filters select[hidden] {
+        display: none !important;
+      }
+      .bncc-skill-button-text {
+        display: block;
+        min-width: 0;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .bncc-skill-menu {
+        max-width: 100%;
+      }
+      .bncc-skill-option {
+        overflow-wrap: anywhere;
+        white-space: normal;
+      }
+      .bncc-curriculum-filters {
+        min-width: 0;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      }
+      @media (min-width: 861px) {
+        .filters[data-reference="BNCC"] {
+          grid-template-columns:
+            minmax(0, 1fr)
+            minmax(0, 0.78fr)
+            minmax(0, 1.5fr)
+            minmax(0, 3.75fr);
+        }
+      }
+      @media (min-width: 600px) and (max-width: 860px) {
+        .filters,
+        .filters[data-reference="BNCC"] {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 599px) {
+        .filters,
+        .filters[data-reference="BNCC"] {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      @media (max-width: 700px) {
+        .bncc-curriculum-filters {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      /* Identidade PREPARA: verde institucional contrastante e cartões vivos. */
+      body {
+        background: var(--prepara-bg);
+        color: var(--prepara-text);
+      }
+      header {
+        background: linear-gradient(110deg, #06442c 0%, #006f3e 76%, #07814d 100%);
+        border-bottom: 3px solid #1da269;
+        box-shadow: 0 4px 14px #053c2718;
+        color: #fff;
+      }
+      .eyebrow {
+        color: #c8f4d9;
+      }
+      h1 {
+        color: #fff;
+      }
+      header a {
+        color: #e2ffef;
+        font-weight: bold;
+      }
+      header a:hover,
+      footer a:hover {
+        text-decoration: underline;
+      }
+      p {
+        color: var(--prepara-muted);
+      }
+      .filters {
+        background: linear-gradient(180deg, #e0f0e6 0%, #f0f8f2 100%);
+        border: 1px solid var(--prepara-border);
+        border-top: 4px solid var(--prepara-green);
+        box-shadow: 0 6px 22px #074b3020;
+      }
+      label {
+        color: var(--prepara-green-deep);
+        font-size: 13px;
+      }
+      .filters select,
+      .filters input,
+      .bncc-skill-button {
+        background: #fff;
+        border: 1px solid #a2c9b0;
+        color: var(--prepara-text);
+      }
+      .filters select:hover,
+      .filters input:hover,
+      .bncc-skill-button:hover {
+        background: #fbfffc;
+        border-color: var(--prepara-green-strong);
+      }
+      .filters select:focus-visible,
+      .filters input:focus-visible,
+      .bncc-skill-button:focus-visible,
+      a:focus-visible,
+      button:focus-visible {
+        outline: 3px solid #36bb7e;
+        outline-offset: 2px;
+      }
+      .bncc-skill-chevron {
+        border-color: var(--prepara-green);
+      }
+      .bncc-skill-menu {
+        background: #fff;
+        border: 1px solid #91c3a3;
+        box-shadow: 0 14px 32px #064b3130;
+      }
+      .bncc-skill-option {
+        color: var(--prepara-text);
+      }
+      .bncc-skill-option:hover,
+      .bncc-skill-option:focus-visible {
+        background: #e3f3e9;
+      }
+      .bncc-skill-option[aria-selected="true"] {
+        background: #ccebd8;
+        color: var(--prepara-green-deep);
+      }
+      .bncc-skill-option-code {
+        color: var(--prepara-green-dark);
+      }
+      .filter-optional {
+        color: #426f55;
+      }
+      .toolbar .count {
+        color: var(--prepara-green-dark);
+        font-weight: bold;
+      }
+      #reset {
+        background: var(--prepara-green);
+        border-color: var(--prepara-green);
+        color: #fff;
+        font-weight: bold;
+      }
+      #reset:hover {
+        background: #005b33;
+        border-color: #005b33;
+      }
+      .legend {
+        padding: 11px 14px;
+        border: 1px solid #bbd9c5;
+        border-radius: 9px;
+        background: #dff0e5;
+        color: #16492f;
+      }
+      .group {
+        background: #fcfffd;
+        border-color: #b6d5c1;
+        box-shadow: 0 5px 18px #093f2d12;
+      }
+      .group-head {
+        background: #deefe4;
+        border-bottom: 1px solid #bddbc8;
+      }
+      .group-head h2 {
+        color: #123d27;
+        font-weight: 600;
+      }
+      .group-head p,
+      .bncc-context {
+        color: #365f48;
+      }
+      .bncc-context strong {
+        color: #045e38;
+      }
+      .code {
+        background: var(--prepara-green);
+        color: #fff;
+      }
+      .bncc-body {
+        background: #fcfffd;
+      }
+      .bncc-body .copy-text {
+        color: var(--prepara-text);
+      }
+      .curriculum-box {
+        background: #e7f4eb;
+        border-color: #bfddc9;
+      }
+      .bncc-curriculum dt,
+      .curriculum-note,
+      .curriculum-source,
+      .bncc-source,
+      .source-note {
+        color: #345f47;
+      }
+      .curriculum-value {
+        color: #164d32;
+      }
+      .copy-button {
+        background: #f2faf4;
+        color: var(--prepara-green);
+        border-color: #a0cab0;
+      }
+      .copy-button:hover {
+        background: #d9eddf;
+        border-color: #75b38f;
+      }
+      .copy-hint,
+      .copy-hint svg {
+        color: #1c5a3a;
+      }
+      .copy-toast {
+        background: var(--prepara-green-dark);
+      }
+      .copy-dialog {
+        border-color: #a8d0b8;
+        background: #fafffb;
+        color: var(--prepara-text);
+      }
+      th {
+        background: #e5f3e9;
+        border-bottom-color: #bddac8;
+        color: #145438;
+      }
+      td {
+        color: #254633;
+        border-bottom-color: #e2eee6;
+      }
+      .no-results {
+        background: #f9fdfb;
+        border-color: #b6d5c1;
+        color: #325b45;
+      }
+      #summary,
+      .empty,
+      .count {
+        color: #365e4a;
+      }
+      footer {
+        color: #315f47;
+      }
+      footer a,
+      .source-note a,
+      .bncc-source,
+      .curriculum-source {
+        color: var(--prepara-green-dark);
+      }
+
+      /* Versão impressa econômica, sem perder a leitura do cabeçalho. */
+      @media print {
+        body {
+          background: #fff;
+          color: #182636;
+        }
+        header {
+          background: #fff;
+          border-bottom: 1px solid #b7d4bf;
+          box-shadow: none;
+          color: #182636;
+        }
+        h1 {
+          color: #182636;
+        }
+        .eyebrow {
+          color: #245a53;
+        }
+        .group {
+          background: #fff;
+          box-shadow: none;
+        }
+        .group-head {
+          background: #f4f9f5;
+        }
+      }
     </style>
   </head>
   <body>
