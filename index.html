@@ -1134,6 +1134,26 @@
           padding: 5px;
         }
       }
+      /* Correcao de sobreposicao: texto e icone respeitam a coluna. */
+      .group td .copyable-text,
+      .group td .copy-text {
+        min-width: 0;
+        max-width: 100%;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+      .group .copy-inline-tail {
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+      .group td,
+      .group th {
+        overflow-wrap: anywhere;
+      }
+      .group td .badge {
+        max-width: 100%;
+        white-space: normal;
+      }
     </style>
   </head>
   <body>
